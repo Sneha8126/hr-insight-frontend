@@ -369,7 +369,7 @@ function RiskAnalyzer() {
       onChange={handleChange("jobLevel")}
     >
       <option value="">Select Job Level</option>
-     <option>Junior</option>
+     <option>Entry</option>
 <option>Mid</option>
 <option>Senior</option>
     </select>
