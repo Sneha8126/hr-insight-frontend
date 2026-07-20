@@ -1,0 +1,616 @@
+/* ==========================================
+   Risk Analyzer
+========================================== */
+
+.risk-analyzer-page{
+
+display:flex;
+flex-direction:column;
+gap:35px;
+
+}
+
+/* =============================
+   FORM
+============================= */
+
+.risk-form{
+
+display:flex;
+flex-direction:column;
+gap:28px;
+
+}
+
+.form-section{
+
+padding:30px;
+border-radius:22px;
+
+}
+
+.form-section__header{
+
+display:flex;
+align-items:center;
+gap:15px;
+
+margin-bottom:28px;
+
+}
+
+.form-section__icon{
+
+width:48px;
+height:48px;
+
+border-radius:14px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+color:white;
+
+}
+
+.form-section__header h5{
+
+margin:0;
+
+font-size:24px;
+
+font-weight:700;
+
+}
+
+.form-section__grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:24px;
+
+}
+
+.form-field{
+
+display:flex;
+flex-direction:column;
+gap:10px;
+
+}
+
+.form-field--span-2{
+
+grid-column:span 2;
+
+}
+
+.form-field label{
+
+font-weight:600;
+
+color:#374151;
+
+}
+
+.form-field input,
+.form-field select{
+
+height:50px;
+
+border:1px solid #dbe2ef;
+
+border-radius:14px;
+
+padding:0 16px;
+
+font-size:15px;
+
+outline:none;
+
+transition:.3s;
+
+background:white;
+
+}
+
+.form-field input:focus,
+.form-field select:focus{
+
+border-color:#2563eb;
+
+box-shadow:0 0 0 3px rgba(37,99,235,.12);
+
+}
+
+/* =============================
+   ACTIONS
+============================= */
+
+.risk-form__actions{
+
+display:flex;
+gap:18px;
+
+margin-top:8px;
+
+flex-wrap:wrap;
+
+}
+
+.spin-icon{
+
+animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+.risk-form__error{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:16px 20px;
+
+border-radius:14px;
+
+background:#fee2e2;
+
+color:#b91c1c;
+
+font-weight:500;
+
+}
+
+/* =============================
+   REPORT
+============================= */
+
+.prediction-report{
+
+display:flex;
+flex-direction:column;
+gap:30px;
+
+margin-top:20px;
+
+}
+
+.report-summary-card{
+
+height:100%;
+
+display:flex;
+
+flex-direction:column;
+
+gap:25px;
+
+}
+
+.report-summary-card__status{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+padding:18px;
+
+border-radius:16px;
+
+font-weight:700;
+
+}
+
+.report-summary-card__status--stay{
+
+background:#dcfce7;
+
+color:#15803d;
+
+}
+
+.report-summary-card__status--leave{
+
+background:#fee2e2;
+
+color:#b91c1c;
+
+}
+
+.report-summary-card__metrics{
+
+display:grid;
+
+grid-template-columns:1fr;
+
+gap:18px;
+
+}
+
+.report-summary-card__metric-label{
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
+
+font-size:14px;
+
+color:#6b7280;
+
+}
+
+.report-summary-card__metric-value{
+
+display:block;
+
+margin-top:6px;
+
+font-size:26px;
+
+color:#111827;
+
+}
+
+/* =============================
+   GAUGE
+============================= */
+
+.report-gauge-card{
+
+height:100%;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+.report-gauge-card h5{
+
+margin-bottom:20px;
+
+font-size:22px;
+
+font-weight:700;
+
+}
+
+.risk-gauge{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.risk-gauge__svg{
+
+width:100%;
+
+max-width:330px;
+
+}
+
+.risk-gauge__score{
+
+font-size:42px;
+
+font-weight:800;
+
+margin-top:-15px;
+
+}
+
+.risk-gauge__label{
+
+font-size:18px;
+
+font-weight:600;
+
+color:#6b7280;
+
+margin-top:5px;
+
+}
+
+.risk-gauge__scale{
+
+display:flex;
+
+justify-content:space-between;
+
+width:100%;
+
+margin-top:20px;
+
+}
+
+.risk-gauge__scale-item{
+
+font-weight:600;
+
+}
+
+.risk-gauge__scale-item--low{
+
+color:#10b981;
+
+}
+
+.risk-gauge__scale-item--medium{
+
+color:#f59e0b;
+
+}
+
+.risk-gauge__scale-item--high{
+
+color:#ef4444;
+
+}
+
+/* ==========================================
+   REPORT BLOCKS
+========================================== */
+
+.report-block {
+  margin-top: 10px;
+}
+
+.report-block h5 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #111827;
+}
+
+/* ==========================================
+   FACTOR CARD
+========================================== */
+
+.factor-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 18px;
+  height: 100%;
+  transition: all .3s ease;
+}
+
+.factor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0,0,0,.10);
+}
+
+.factor-card__icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ef4444,#f97316);
+  color: white;
+  flex-shrink: 0;
+}
+
+.factor-card__label {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.factor-card__impact {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* ==========================================
+   RECOMMENDATION CARD
+========================================== */
+
+.recommendation-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 18px;
+  height: 100%;
+  transition: all .3s ease;
+}
+
+.recommendation-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0,0,0,.10);
+}
+
+.recommendation-card__icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#10b981,#14b8a6);
+  color: white;
+  flex-shrink: 0;
+}
+
+.recommendation-card p {
+  margin: 0;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge-risk-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-risk-medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-stay {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+.factor-card,
+.recommendation-card,
+.report-summary-card,
+.report-gauge-card {
+  transition: all .35s ease;
+}
+
+.report-summary-card:hover,
+.report-gauge-card:hover {
+  transform: translateY(-5px);
+}
+
+.factor-card:hover .factor-card__icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.recommendation-card:hover .recommendation-card__icon {
+  transform: rotate(8deg) scale(1.08);
+}
+
+.factor-card__icon,
+.recommendation-card__icon {
+  transition: transform .35s ease;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 992px) {
+
+  .form-section__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field--span-2 {
+    grid-column: span 1;
+  }
+
+  .report-summary-card__metrics {
+    gap: 14px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .form-section {
+    padding: 22px;
+  }
+
+  .form-section__header h5 {
+    font-size: 20px;
+  }
+
+  .risk-form__actions {
+    flex-direction: column;
+  }
+
+  .risk-form__actions button {
+    width: 100%;
+  }
+
+  .risk-gauge__score {
+    font-size: 34px;
+  }
+
+  .report-block h5 {
+    font-size: 20px;
+  }
+
+  .factor-card,
+  .recommendation-card {
+    padding: 18px;
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  .risk-analyzer-page {
+    gap: 25px;
+  }
+
+  .form-section {
+    padding: 18px;
+  }
+
+  .form-section__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-section__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .report-summary-card__metric-value {
+    font-size: 22px;
+  }
+
+  .risk-gauge__svg {
+    max-width: 260px;
+  }
+
+  .risk-gauge__score {
+    font-size: 30px;
+  }
+
+  .factor-card,
+  .recommendation-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+}

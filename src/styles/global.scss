@@ -1,0 +1,203 @@
+// frontend/src/styles/global.scss
+// ==========================================================================
+// HR Insight AI — Global Styles
+// Imports design tokens and applies base resets, typography, and
+// app-shell layout rules shared across every page.
+// ==========================================================================
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import './variables.scss';
+
+// ---- Reset ----------------------------------------------------------------
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: $color-bg;
+  color: $color-navy;
+  font-family: $font-body;
+  font-size: $fs-base;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  color: $color-navy;
+  font-weight: $fw-semibold;
+  margin: 0 0 $space-3 0;
+  line-height: 1.25;
+}
+
+h1 { font-size: $fs-3xl; font-weight: $fw-bold; }
+h2 { font-size: $fs-2xl; font-weight: $fw-bold; }
+h3 { font-size: $fs-xl; }
+h4 { font-size: $fs-lg; }
+h5 { font-size: $fs-md; }
+h6 { font-size: $fs-base; }
+
+p {
+  margin: 0 0 $space-3 0;
+  color: $color-navy-soft;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $duration-fast $ease-standard;
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+button {
+  font-family: $font-body;
+}
+
+// ---- Focus visibility (accessibility) --------------------------------
+:focus-visible {
+  outline: none;
+  box-shadow: $shadow-focus;
+  border-radius: $radius-sm;
+}
+
+// ---- Scrollbar --------------------------------------------------------
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 27, 61, 0.15);
+  border-radius: $radius-pill;
+
+  &:hover {
+    background: rgba(15, 27, 61, 0.28);
+  }
+}
+
+// ---- Utility classes ----------------------------------------------------
+.text-mono {
+  font-family: $font-mono;
+}
+
+.text-muted-soft {
+  color: $color-navy-soft;
+}
+
+.card-surface {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $duration-base $ease-standard,
+              transform $duration-base $ease-standard;
+}
+
+.card-surface--hover:hover {
+  box-shadow: $shadow-lg;
+  transform: translateY(-3px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-1 $space-3;
+  border-radius: $radius-pill;
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.badge-stay {
+  background: $color-stay-bg;
+  color: darken($color-stay, 12%);
+}
+
+.badge-risk-medium {
+  background: $color-risk-medium-bg;
+  color: darken($color-risk-medium, 15%);
+}
+
+.badge-risk-high {
+  background: $color-risk-high-bg;
+  color: darken($color-risk-high, 8%);
+}
+
+// ---- App shell layout ---------------------------------------------------
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: $sidebar-width;
+  padding-top: 0;
+  min-height: 100vh;
+  transition: margin-left $duration-base $ease-standard;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main--collapsed {
+  margin-left: $sidebar-width-collapsed;
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1600px;
+  padding: 24px 32px 32px;
+}
+
+@media (max-width: 992px) {
+  .app-main,
+  .app-main--collapsed {
+    margin-left: 0;
+  }
+
+  .app-content {
+    padding: $space-4;
+  }
+}
+
+// ---- Fade / slide-in animation for route content -------------------------
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideUp $duration-slow $ease-standard both;
+}
