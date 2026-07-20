@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Flask Backend URL
 const API = axios.create({
-  baseURL: 'http://localhost:5000',
+  baseURL: 'https://hr-insight-backend-2.onrender.com',
   headers: {
     'Content-Type': 'application/json',
   },
